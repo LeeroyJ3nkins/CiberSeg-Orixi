@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id           Int      @id @default(autoincrement())
+  nome         String
+  email        String   @unique
+  criadoEm     DateTime @default(now())
+
+  tentativas   TentativaQuiz[]
+  certificados Certificado[]
+}
+
+model Video {
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  url       String   
+  descricao String?  // Adicionado para suportar o server.ts
+  duracao   String?  // Adicionado para suportar o server.ts
+  categoria String?  // Adicionado para suportar o server.ts
+  criadoEm  DateTime @default(now())
+}
+
+model PerguntaQuiz {
+  id                   Int      @id @default(autoincrement())
+  texto                String
+  alternativas         Json     // Armazena as alternativas dinâmicas do admin
+  respostaCorretaIndex Int
+  criadoEm             DateTime @default(now())
+}
+
+model TentativaQuiz {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  nota      Float
+  criadoEm  DateTime @default(now())
+
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+}
+
+model Certificado {
+  id        String   @id @default(uuid())
+  usuarioId Int
+  criadoEm  DateTime @default(now())
+
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+}
