@@ -16,7 +16,7 @@ O projeto segue um rigoroso padrão de separação de responsabilidades, isoland
 - **Prisma ORM (v7)**: Modelagem orientada a domínios (*Schema-driven*), cliente fortemente tipado gerado estaticamente e adaptador de driver seguro.
 - **PostgreSQL**: Persistência relacional isolada rodando via **Docker**.
 
-**Estrutura de Pastas**
+**Estrutura de Pastas:**
 
 ```
 CiberSeg-Orixi/
