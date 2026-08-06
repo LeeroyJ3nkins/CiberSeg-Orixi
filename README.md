@@ -57,6 +57,7 @@ Inicie o servidor de desenvolvimento:
 ### 3. Iniciando a Interface (Frontend)
 Abra uma nova aba no terminal, volte para a raiz do projeto e acesse o cliente:
 
+    cd ..
     cd frontend
     npm install
     npm run dev
