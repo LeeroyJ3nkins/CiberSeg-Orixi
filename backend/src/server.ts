@@ -11,9 +11,7 @@ const prisma = new PrismaClient({ adapter });
 app.use(cors());
 app.use(express.json());
 
-// ==========================================
-// MÓDULO 1: ROTAS DE VÍDEOS
-// ==========================================
+// MÓDULO 1 - ROTAS DE VÍDEOS
 
 app.get('/api/videos', async (req, res) => {
   try {
@@ -48,9 +46,7 @@ app.delete('/api/videos/:id', async (req, res) => {
   }
 });
 
-// ==========================================
-// MÓDULO 2: ROTAS DE PERGUNTAS (QUIZ)
-// ==========================================
+// MÓDULO 2 - ROTAS DE PERGUNTAS
 
 app.get('/api/perguntas', async (req, res) => {
   try {

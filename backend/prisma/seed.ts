@@ -2,16 +2,14 @@ import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
-// 1. Instanciamos o adaptador usando a URL do seu .env
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 
-// 2. Injetamos o adaptador no construtor do Prisma
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
   console.log('🌱 Iniciando o seed do banco de dados (CiberSeg)...');
 
-  // 1. Criando 4 Vídeos Base
+  // Vídeos Base
   await prisma.video.createMany({
     data: [
       {
@@ -46,7 +44,7 @@ async function main() {
     skipDuplicates: true,
   });
 
-  // 2. Criando 4 Perguntas para o Quiz
+  // Perguntas para o Quiz
   await prisma.perguntaQuiz.createMany({
     data: [
       {

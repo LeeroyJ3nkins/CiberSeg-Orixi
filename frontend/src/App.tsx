@@ -17,7 +17,7 @@ interface Pergunta {
   respostaCorretaIndex: number
 }
 
-// Utilitário Profissional: Parser de URL do YouTube
+// Parser de URL do YouTube
 const formatarYoutubeUrl = (url: string) => {
   if (!url) return ''
   if (url.includes('youtube.com/watch?v=')) {
@@ -33,12 +33,10 @@ export function App() {
   const [abaAtiva, setAbaAtiva] = useState<'videos' | 'quiz' | 'certificados' | 'admin'>('videos')
   const [isAdmin, setIsAdmin] = useState<boolean>(false)
 
-  // Estados dos Dados (Agora iniciam vazios e são preenchidos pelo Banco de Dados)
   const [videos, setVideos] = useState<Video[]>([])
   const [videoAtivo, setVideoAtivo] = useState<Video | null>(null)
   const [perguntas, setPerguntas] = useState<Pergunta[]>([])
   
-  // Estado do Quiz (Mantido no LocalStorage para não sobrecarregar o Banco com usuários anônimos)
   const [respostasUsuario, setRespostasUsuario] = useState<{ [key: number]: number }>(() => {
     const salvo = localStorage.getItem('@ciberseg:respostas')
     return salvo ? JSON.parse(salvo) : {}
@@ -57,9 +55,7 @@ export function App() {
   const [mostrandoFormPergunta, setMostrandoFormPergunta] = useState(false)
   const [novaPergunta, setNovaPergunta] = useState({ texto: '', alt0: '', alt1: '', alt2: '', alt3: '', correta: 0 })
 
-  // ==========================================
-  // CONEXÃO COM A API NODE.JS (O PADRÃO PROFISSIONAL)
-  // ==========================================
+  // API NODE.JS
   useEffect(() => {
     // Busca os Vídeos do PostgreSQL
     fetch('http://localhost:3333/api/videos')
@@ -74,7 +70,7 @@ export function App() {
       .catch(err => console.error('Erro ao buscar perguntas:', err))
   }, [])
 
-  // --- FUNÇÕES DO CIDADÃO ---
+  // FUNCOES DO CIDADAO
   const lidarComResposta = (perguntaId: number, alternativaIndex: number) => {
     setRespostasUsuario(prev => ({ ...prev, [perguntaId]: alternativaIndex }))
   }
@@ -111,7 +107,7 @@ export function App() {
     setTimeout(() => { document.title = tituloOriginal }, 500)
   }
 
-  // --- CONTROLE DE ACESSO DEV ---
+  // CONTROLE DE ACESSO DEV
   const lidarComLoginAdmin = () => {
     if (isAdmin) {
       setIsAdmin(false)
@@ -127,7 +123,7 @@ export function App() {
     }
   }
 
-  // --- FUNÇÕES DO ADMIN (API REQUESTS) ---
+  // FUNCOES DO ADMIN - API REQUESTS
   const salvarNovoVideo = async () => {
     if (!novoVideo.titulo || !novoVideo.urlEmbed) return
     const urlCorrigida = formatarYoutubeUrl(novoVideo.urlEmbed)
@@ -146,7 +142,7 @@ export function App() {
       })
       
       const videoSalvo = await resposta.json()
-      setVideos([...videos, videoSalvo]) // Atualiza a tela com o dado que veio do banco
+      setVideos([...videos, videoSalvo])
       setNovoVideo({ titulo: '', urlEmbed: '', descricao: '', categoria: 'Geral', duracao: '00:00' })
       setMostrandoFormVideo(false)
     } catch {
