@@ -16,6 +16,35 @@ O projeto segue um rigoroso padrão de separação de responsabilidades, isoland
 - **Prisma ORM (v7)**: Modelagem orientada a domínios (*Schema-driven*), cliente fortemente tipado gerado estaticamente e adaptador de driver seguro.
 - **PostgreSQL**: Persistência relacional isolada rodando via **Docker**.
 
+**Estrutura de Pastas**
+
+```
+CiberSeg-Orixi/
+├── backend/                 # Diretório da API REST (Node.js + Express)
+│   ├── prisma/              # Camada de Dados e ORM
+│   │   ├── migrations/      # Histórico de versionamento do banco físico
+│   │   ├── schema.prisma    # Modelagem de domínios (Vídeos, Quiz, Relatórios)
+│   │   └── seed.ts          # Script de injeção de dados estruturais iniciais
+│   ├── src/                 # Código-fonte da inteligência do servidor
+│   │   └── server.ts        # Ponto de entrada, roteamento e injeção do PrismaPg
+│   ├── .env                 # Credenciais do banco (Local, Gerado no setup, ignorado no Git)
+│   ├── .env.example         # Molde seguro de credenciais para novos desenvolvedores
+│   ├── .gitignore           # Escudo local nativo
+│   ├── package.json         # Gerenciamento de dependências e scripts do servidor
+│   └── prisma.config.ts     # Configuração isolada do motor do Prisma v7
+│
+├── frontend/                # Diretório do Client SPA (React 19 + Vite)
+│   ├── src/                 # Código-fonte da interface e reatividade
+│   │   ├── App.tsx          # Estrutura principal e chamadas HTTP (fetch) para a API
+│   │   └── ...              # Componentes UI, rotas e estilização (Tailwind CSS)
+│   ├── .gitignore           # Escudo local nativo
+│   └── package.json         # Gerenciamento de pacotes e motor de build (Vite)
+│
+├── .gitignore               # Escudo global (ignora node_modules e blinda o .env real)
+├── docker-compose.yml       # Infraestrutura como Código (contêiner do PostgreSQL)
+└── README.md                # Cartão de visitas, stack tecnológica e instruções de setup
+```
+
 ## ⚙️ Funcionalidades Principais
 
 - **Módulo Cidadão:** Trilhas de aprendizado em cibersegurança com visualização modular de vídeos (parser customizado para incorporação segura do YouTube).
