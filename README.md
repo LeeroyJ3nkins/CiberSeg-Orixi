@@ -96,5 +96,6 @@ Abra uma nova aba no terminal, volte para a raiz do projeto e acesse o cliente:
 > **🔐 Credenciais de Teste (Backoffice):**  
 > Para testar as operações no banco de dados, clique em **Dev Login** no cabeçalho e utilize a senha: `admin2026`.
 
+> Para alterar a senha, vá em `frontend/src/App.tsx; Linha 118`.
 ---
 *Projeto desenvolvido com foco em código limpo, segurança de dados e aplicação de boas práticas da engenharia de software.*
